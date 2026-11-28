@@ -132,6 +132,7 @@
     // 側欄還沒黏住時（頁面頂端）會往下超出畫面、被左下角的上一節／下一節列蓋住：
     // 依側欄目前的實際位置限高，讓所有重點按鈕都能在畫面內捲到
     const wide = window.matchMedia('(min-width: 1400px)');
+    enableNavDrag(nav, wide);
     function fitAside() {
       if (!wide.matches) { aside.style.maxHeight = ''; return; }
       const top = Math.max(aside.getBoundingClientRect().top, 20);
@@ -143,6 +144,42 @@
 
     fitAside();
     show(location.hash.slice(1));
+  }
+
+  function enableNavDrag(nav, wide) {
+    let drag = null;
+
+    nav.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || wide.matches || nav.scrollWidth <= nav.clientWidth) return;
+      drag = { pointerId: e.pointerId, startX: e.clientX, scrollLeft: nav.scrollLeft };
+    });
+
+    nav.addEventListener('dragstart', e => {
+      if (drag) e.preventDefault();
+    });
+
+    document.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      if (!(e.buttons & 1)) return stopDrag(e);
+      const distance = e.clientX - drag.startX;
+      if (!nav.hasPointerCapture(e.pointerId)) {
+        if (Math.abs(distance) < 6) return;
+        // 超過拖曳門檻才接管滑鼠，放開時不會點到原本的重點連結。
+        nav.setPointerCapture(e.pointerId);
+        nav.classList.add('ct-dragging');
+      }
+      nav.scrollLeft = drag.scrollLeft - distance;
+    });
+
+    function stopDrag(e) {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      drag = null;
+      nav.classList.remove('ct-dragging');
+    }
+
+    document.addEventListener('pointerup', stopDrag);
+    document.addEventListener('pointercancel', stopDrag);
+    nav.addEventListener('lostpointercapture', stopDrag);
   }
 
   function pagerButton(tab, dir) {

@@ -142,12 +142,25 @@
   .ct-layout .lesson-nav.ct-nav {
     flex-direction: row;
     overflow-x: auto;
+    scrollbar-width: thin;
     background: rgba(15, 12, 35, 0.85);
   }
 
+  .ct-layout .lesson-nav.ct-nav::-webkit-scrollbar {
+    display: block;
+    height: 8px;
+  }
+
   .ct-nav .nav-item {
+    flex: 0 0 auto;
     white-space: nowrap;
     padding: 0.6rem 1rem;
+    user-select: none;
+  }
+
+  .ct-nav.ct-dragging,
+  .ct-nav.ct-dragging .nav-item {
+    cursor: grabbing;
   }
 }
 
