@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	"name": "cf-475007-site",
+	"name": "teach-math-web",
 	"main": "./worker/index.js",
 	"compatibility_date": "2026-11-27",
 	"assets": {
@@ -12,8 +12,8 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "cf-475007-site-db",
-			"database_id": "14e65eb0-d9ca-49cc-b97c-40f571355c6c"
+			"database_name": "teach-math-web-db",
+			"database_id": "1bf98e57-4c91-4d19-8fdd-6a0aca6bd4c3"
 		}
 	]
 }

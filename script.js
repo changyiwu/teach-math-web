@@ -48,7 +48,7 @@ function initClock() {
    同一裝置每小時僅計數 1 次；1 小時內再開啟只讀取最新總數不重複 +1
    ========================================================================== */
 // 供 GitHub Pages 主站跨網域呼叫同一支 Cloudflare 計數 API（與 Cloudflare 鏡像站共用總數）
-const CLOUDFLARE_VIEWS_API = 'https://cf-475007-site.changyiwu.workers.dev/api/views';
+const CLOUDFLARE_VIEWS_API = 'https://teach-math-web.changyiwu.workers.dev/api/views';
 const VIEWS_LAST_COUNTED_KEY = 'teach_math_last_view_at';
 const VIEWS_COOLDOWN_MS = 60 * 60 * 1000; // 1 小時
 
