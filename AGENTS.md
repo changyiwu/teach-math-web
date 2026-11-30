@@ -5,7 +5,7 @@
 ## 專案與範圍
 
 - 國中六冊數學教學靜態網站，供課堂智慧白板使用。實際章節、完成狀態以 [curriculum.js](curriculum.js) 為準。
-- 線上：[teach-math-web](https://changyiwu.github.io/teach-math-web/)；儲存庫：[changyiwu/teach-math-web](https://github.com/changyiwu/teach-math-web)。
+- 線上正式站：[teach-math-web（Cloudflare Workers）](https://teach-math-web.changyiwu.workers.dev/)；備援站：[GitHub Pages](https://changyiwu.github.io/teach-math-web/)；儲存庫：[changyiwu/teach-math-web](https://github.com/changyiwu/teach-math-web)。
 - 架構與元件規格見 [W3](docs/reference/web-production.md#w3-前端架構共用工具與操作)，部署見 [W7](docs/reference/web-production.md#w7-整合與發布)。
 - 「考卷檢討」現屬 teach-class-score，從首頁的「課堂表現登記系統」卡片登入後進入；exam-review 已退場。不要搬回本站，也不在本 repo 存考卷資料夾 ID。
 
@@ -36,7 +36,8 @@
 | lesson-nav、annotate 的 CSS／JS | 前後節導覽與課堂畫筆 |
 | docs/reference/ | 現行網頁規則、各冊教材頁索引與按需操作附錄 |
 | docs/reference/shared-math/ | 與 teach-math-exam 共用的數學命題通則、各章提醒與同步腳本（正本） |
-| tools/ | 抽字、HTTP 預覽、Canvas 擷取、索引更新等工具 |
+| tools/ | 抽字、HTTP 預覽、Canvas 擷取、索引更新、Cloudflare 靜態打包（build-cf.mjs）等工具 |
+| worker/、migrations/、wrangler.jsonc、package.json | Cloudflare Workers 正式站設定、D1 瀏覽計數 API（`/api/views`）與資料庫遷移檔 |
 | comfyui/ | ignored 的提示、原圖、候選、漫畫中介檔及 QA，由 GDrive 跨機同步 |
 | .agents/skills/math-interactive-material/ | 此專案教材建置流程入口 |
 

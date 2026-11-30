@@ -67,10 +67,11 @@ teach-math-web/
 ### 本地直接執行
 直接於瀏覽器中開啟 [index.html](index.html) 即可開始使用。
 
-### 線上網址（GitHub Pages）
-本專案已啟用 GitHub Pages 分支部署，**push 到 `main` 分支即自動發布**，約 1 分鐘後生效：
+### 線上網址（Cloudflare 正式站＋GitHub Pages 備援）
+本專案以 **Cloudflare Workers（含 D1 瀏覽計數）** 為正式站，並以 **GitHub Pages** 作為備援站，**push 到 `main` 分支即自動同步發布**：
 
-- 網址：<https://changyiwu.github.io/teach-math-web/>
-- 部署來源：`main` 分支根目錄（Settings → Pages 設定，採 classic 分支部署，因此沒有 `.github/workflows` 檔案）
+- **正式站（Cloudflare Workers）**：<https://teach-math-web.changyiwu.workers.dev/>
+- **備援站（GitHub Pages）**：<https://changyiwu.github.io/teach-math-web/>
+- 兩站共用同一組 D1 瀏覽計數資料庫（`teach-math-web-db`，同一裝置每小時計算 1 次）
 
 > 備忘錄與自訂連結存在瀏覽器的 `localStorage`，屬於「該裝置該瀏覽器」的資料，不會跨裝置同步；換電腦或換瀏覽器要重新設定。
