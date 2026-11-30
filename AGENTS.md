@@ -1,4 +1,4 @@
-# teach-math-web（國中數學教學整合網）專案藍圖
+# teach-math-web（A數師國中數學教學網）專案藍圖
 
 任何 Agent、任何電腦，每個 session 先讀本檔與 [handoff.md](handoff.md)。教材製作規則的唯一正文在 [參考手冊](docs/reference/README.md)；本檔只維護專案架構、協作與任務入口。
 

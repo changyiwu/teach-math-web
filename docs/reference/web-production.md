@@ -125,7 +125,7 @@
 - WebP：平面插圖 q85、高頻紙紋／網點／dithering 插圖 q75；漫畫一律 q85。有紙纖維即歸高頻；插圖最低不再低於 q75。只剩 WebP 的歷史檔可依需求重壓，從保留的來源檔輸出時優先用來源。
 - 圖片除首屏暖身漫畫外採 loading="lazy"，並提供 alt。
 - 生圖原稿、候選、提示、漫畫中介與 QA 在 ignored 的 comfyui/<小節>/codex-<日期>/；ComfyUI 各輪保存 seed、工作流程、修改及淘汰原因。Git 只收正式資產及相關頁面。
-- Logo／favicon 用手寫 SVG，本站色票精確一致；光暈用 radialGradient，不依賴 feGaussianBlur 濾鏡，於 16／32／64／180px 比對。單檔互動頁內嵌 SVG，favicon 用百分比編碼 data URL，SVG id 加頁面前綴。
+- 網站 Logo／favicon 統一使用專案根目錄的 `header-logo.png`（`type="image/png"`，由各頁依相對路徑引用）。單檔互動頁若需內嵌圖示則自帶 data URL。
 
 ## W6 成品驗收
 
