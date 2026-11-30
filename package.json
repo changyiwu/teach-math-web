@@ -1,0 +1,11 @@
+{
+  "name": "teach-math-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-cf.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}

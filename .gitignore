@@ -46,3 +46,8 @@ output/
 
 # Claude Code 本機預覽設定（launch.json），只留在本機
 .claude/
+
+# Cloudflare Wrangler 與建置產物
+.wrangler/
+node_modules/
+dist/

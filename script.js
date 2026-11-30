@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize features
   initClock();
+  initSiteViews();
   initTabs();
   initNotepad();
   initCurriculum();
@@ -40,6 +41,67 @@ function initClock() {
   // Update clock immediately, then every second
   updateTime();
   setInterval(updateTime, 1000);
+}
+
+/* ==========================================================================
+   1.5 Site Views Counter (Cloudflare Workers + D1)
+   同一裝置每小時僅計數 1 次；1 小時內再開啟只讀取最新總數不重複 +1
+   ========================================================================== */
+// 供 GitHub Pages 主站跨網域呼叫同一支 Cloudflare 計數 API（與 Cloudflare 鏡像站共用總數）
+const CLOUDFLARE_VIEWS_API = 'https://cf-475007-site.changyiwu.workers.dev/api/views';
+const VIEWS_LAST_COUNTED_KEY = 'teach_math_last_view_at';
+const VIEWS_COOLDOWN_MS = 60 * 60 * 1000; // 1 小時
+
+function resolveViewsApiUrl() {
+  const host = window.location.hostname;
+  if (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host.endsWith('.workers.dev')
+  ) {
+    return '/api/views';
+  }
+  return CLOUDFLARE_VIEWS_API;
+}
+
+async function initSiteViews() {
+  const countEl = document.getElementById('views-count');
+  if (!countEl) return;
+
+  const apiUrl = resolveViewsApiUrl();
+  if (!apiUrl) return;
+
+  let shouldIncrement = true;
+  try {
+    const lastAt = Number(localStorage.getItem(VIEWS_LAST_COUNTED_KEY) || '0');
+    if (lastAt && Date.now() - lastAt < VIEWS_COOLDOWN_MS) {
+      shouldIncrement = false;
+    }
+  } catch (err) {
+    // 無痕模式或停用 localStorage 時退回唯讀，避免重複計數
+    shouldIncrement = false;
+  }
+
+  try {
+    const res = await fetch(apiUrl, {
+      method: shouldIncrement ? 'POST' : 'GET',
+      cache: 'no-store',
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.count === 'number') {
+      countEl.textContent = data.count.toLocaleString('zh-TW');
+      if (shouldIncrement) {
+        try {
+          localStorage.setItem(VIEWS_LAST_COUNTED_KEY, String(Date.now()));
+        } catch (err) {
+          // 忽略寫入失敗
+        }
+      }
+    }
+  } catch (err) {
+    // 離線或 API 暫時無法連線時維持 '--'，不影響頁面使用
+  }
 }
 
 /* ==========================================================================
