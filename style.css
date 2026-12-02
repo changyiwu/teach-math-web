@@ -601,7 +601,6 @@ select {
 .portal-card.nani .portal-icon-wrapper { color: #fbbf24; }
 .portal-card.score .portal-icon-wrapper { color: #60a5fa; }
 .portal-card.game .portal-icon-wrapper { color: #fbbf24; }
-.portal-card.youtube .portal-icon-wrapper { color: var(--youtube); }
 
 .card-badge {
   font-size: 0.75rem;

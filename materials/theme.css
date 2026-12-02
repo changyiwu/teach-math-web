@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Materials Shared Theme - 全站 58 個單元教材頁共用深石墨高對比主題
+   --------------------------------------------------------------------------
+   由 ../../concept-tabs.css 頂端 @import 載入，統一覆蓋舊版紫粉霓虹／毛玻璃／
+   background.png 樣式，同時保留各節 MathJax 字距、value-display 與 Canvas 尺寸。
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+:root {
+  color-scheme: dark;
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --secondary: #38bdf8;
+  --accent: #38bdf8;
+  --success: #3fb950;
+  --warning: #fbbf24;
+
+  --glass-bg: #161b22;
+  --glass-bg-hover: #1c232d;
+  --glass-border: rgba(240, 246, 252, 0.08);
+  --glass-border-hover: rgba(240, 246, 252, 0.22);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --glow-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+
+  --text-main: #f0f6fc;
+  --text-muted: #b1bac4;
+  --font-base: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Noto Sans TC', 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: radial-gradient(ellipse 80% 45% at 50% -12%, rgba(56, 189, 248, 0.10), transparent 68%), #0d1117;
+  background-image: radial-gradient(ellipse 80% 45% at 50% -12%, rgba(56, 189, 248, 0.10), transparent 68%);
+  background-color: #0d1117;
+  color: #f0f6fc;
+  font-family: var(--font-base);
+}
+
+.background-blobs,
+.blob {
+  display: none !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 148, 158, 0.38);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 148, 158, 0.58);
+}
+
+/* Back button & Lesson Title */
+.btn-back {
+  background: #161b22;
+  border: 1px solid rgba(240, 246, 252, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #b1bac4;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-back:hover {
+  background: #1c232d;
+  border-color: rgba(240, 246, 252, 0.24);
+  color: #f0f6fc;
+  transform: none;
+}
+
+.lesson-title .badge {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+.lesson-title h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 0%, #c9d1d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lesson-title p {
+  color: #b1bac4;
+}
+
+/* Section Surfaces */
+.concept-section,
+.summary-section {
+  background: #161b22;
+  border: 1px solid rgba(240, 246, 252, 0.08);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.32);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.concept-section::before,
+.summary-section::before {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.78) 0%, rgba(125, 211, 252, 0.16) 100%) !important;
+}
+
+.section-title {
+  border-bottom-color: rgba(240, 246, 252, 0.08);
+}
+
+/* Inner Cards & Canvas Stage */
+.explanation-card,
+.interactive-card,
+.quiz-card,
+.summary-card,
+.context-story {
+  background: #11161d;
+  border: 1px solid rgba(240, 246, 252, 0.08);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.quiz-card:hover {
+  background: #141a22;
+  border-color: rgba(240, 246, 252, 0.16);
+}
+
+.explanation-card h3,
+.interactive-card h3,
+.quiz-section > h3,
+.quiz-question {
+  color: #f0f6fc;
+}
+
+.explanation-card h3 i,
+.interactive-card h3 i {
+  color: #38bdf8;
+}
+
+.bullet-list li {
+  color: #e6edf3;
+}
+
+.bullet-list li::before {
+  color: #38bdf8;
+}
+
+.bullet-list li ul li {
+  color: #b1bac4;
+}
+
+.bullet-list li ul li::before {
+  color: #7dd3fc;
+}
+
+.canvas-container {
+  background: #0b0f15;
+  border: 1px solid rgba(240, 246, 252, 0.08);
+  border-radius: 14px;
+}
+
+.control-panel {
+  border-top-color: rgba(240, 246, 252, 0.08);
+}
+
+.value-display {
+  color: #f0f6fc;
+}
+
+.visual-feedback {
+  background: #0d1117;
+  border: 1px solid rgba(240, 246, 252, 0.08);
+  color: #b1bac4;
+}
+
+/* Interactive Controls */
+.pick-btn {
+  background: #21262d;
+  border: 1px solid rgba(240, 246, 252, 0.12);
+  color: #f0f6fc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.pick-btn:hover:not(:disabled) {
+  background: #293038;
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+  transform: none;
+}
+
+.pick-btn.active {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #08111b;
+  box-shadow: none;
+}
+
+input[type="range"] {
+  background: rgba(240, 246, 252, 0.14);
+  accent-color: #38bdf8;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background: #38bdf8;
+  box-shadow: 0 0 0 2px #0d1117;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28);
+}
+
+/* Formative Assessment Options & Feedback */
+.quiz-section {
+  border-top-color: rgba(240, 246, 252, 0.08);
+}
+
+.option-label {
+  background: #161b22;
+  border: 1px solid rgba(240, 246, 252, 0.10);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.option-label input[type="radio"] {
+  accent-color: #38bdf8;
+}
+
+.options-container .option-label:hover {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.option-label.selected {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: none;
+}
+
+.options-container .option-label .option-text {
+  color: #e6edf3;
+}
+
+.option-label.correct {
+  background: rgba(63, 185, 80, 0.14) !important;
+  border-color: rgba(63, 185, 80, 0.5) !important;
+}
+
+.option-label.incorrect {
+  background: rgba(248, 81, 73, 0.14) !important;
+  border-color: rgba(248, 81, 73, 0.5) !important;
+}
+
+.btn-check-ans,
+.step-ctrl-btn {
+  background: #38bdf8;
+  color: #08111b;
+  border: 1px solid #38bdf8;
+  box-shadow: none;
+}
+
+.btn-check-ans:hover:not(:disabled),
+.step-ctrl-btn:hover:not(:disabled) {
+  background: #7dd3fc;
+  border-color: #7dd3fc;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-check-ans:disabled,
+.step-ctrl-btn:disabled {
+  background: #21262d;
+  border-color: rgba(240, 246, 252, 0.08);
+  color: #8b949e;
+  box-shadow: none;
+}
+
+.explanation-box {
+  background: rgba(56, 189, 248, 0.06);
+  border-left: 3px solid #38bdf8;
+}
+
+.explanation-box.correct-feedback {
+  border-left-color: #3fb950;
+}
+
+.explanation-box.incorrect-feedback {
+  border-left-color: #f85149;
+}
+
+.explanation-box.correct-feedback .explanation-title {
+  color: #3fb950;
+}
+
+.explanation-box.incorrect-feedback .explanation-title {
+  color: #f87171;
+}
+
+.explanation-desc {
+  color: #b1bac4;
+}
+
+.illustration {
+  border-color: rgba(240, 246, 252, 0.12);
+}
+
+footer {
+  border-top: 1px solid rgba(240, 246, 252, 0.08);
+  padding-top: 1.5rem;
+  color: #8b949e;
+}

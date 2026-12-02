@@ -52,7 +52,7 @@
 
 ### 介面與投影
 
-- 本站維持深色磨砂玻璃、高對比及節制 hover 微動畫；背景為 background.png 疊 rgba(10,8,28,0.8) 漸層，保留 3 個 blur(120px) 的彩色 blob-float 光暈。概念標題及關鍵詞對應區塊色；總結卡與情境段落有可區別的主題色。
+- 本站統一採用深石墨高對比設計（路線 C，白板優化）：主站與門面為 `#0d1117` 底＋頂部靜態冰藍聚光、`#161b22` 卡片、髮絲邊框與 `#38bdf8` 主強調色；58 個既有教材頁透過 `concept-tabs.css` 匯入 `materials/theme.css` 套用同一深石墨介面，並維持節制微互動與高對比文字。概念標題及關鍵詞維持語意色區分。
 - 選項文字統一灰白色 #cbd5e1；hover／selected 使用同一小節主題色及純白高亮，不將四個選項各自染不同色。options-container 在桌面雙欄、小於 640px 單欄。
 - Grid 使用 minmax(0, 1fr)；有最小寬度時用 minmax(min(300px, 100%), 1fr)。flex 不以 align-items:center 裝超寬內容；改 stretch，需置中的子元素自行 margin-inline:auto。
 - 兩欄 Canvas 顯示約為原始尺寸的 0.7 倍；密集格子文字需適當加大（既有案例 17→20px）。不可用縮小文字或分數來掩蓋溢出。

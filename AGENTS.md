@@ -7,7 +7,7 @@
 - 國中六冊數學教學靜態網站，供課堂智慧白板使用。實際章節、完成狀態以 [curriculum.js](curriculum.js) 為準。
 - 線上正式站：[teach-math-web（Cloudflare Workers）](https://teach-math-web.changyiwu.workers.dev/)；備援站：[GitHub Pages](https://changyiwu.github.io/teach-math-web/)；儲存庫：[changyiwu/teach-math-web](https://github.com/changyiwu/teach-math-web)。
 - 架構與元件規格見 [W3](docs/reference/web-production.md#w3-前端架構共用工具與操作)，部署見 [W7](docs/reference/web-production.md#w7-整合與發布)。
-- 「考卷檢討」現屬 teach-class-score，從首頁的「課堂表現登記系統」卡片登入後進入；exam-review 已退場。不要搬回本站，也不在本 repo 存考卷資料夾 ID。
+- 「考卷檢討」現屬 teach-class-score，從首頁的「課堂表現」卡片登入後進入；exam-review 已退場。不要搬回本站，也不在本 repo 存考卷資料夾 ID。
 
 ## 文件職責與必讀入口
 
