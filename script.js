@@ -245,22 +245,19 @@ function escapeHtml(text) {
 }
 
 /* ==========================================================================
-   5. Curriculum Search & Status Filter
-   跨 6 冊搜尋小節；有關鍵字或篩選時改顯示搜尋結果面板
+   5. Curriculum Search
+   跨 6 冊搜尋小節；有關鍵字時改顯示搜尋結果面板
    ========================================================================== */
 function initSearch() {
   const input = document.getElementById('curriculum-search');
   const clearBtn = document.getElementById('search-clear');
-  const chips = document.querySelectorAll('.filter-chip');
   const resultsPanel = document.getElementById('search-results');
   const tabsWrapper = document.getElementById('volume-tabs');
   if (!input || !resultsPanel || !tabsWrapper) return;
 
-  let statusFilter = 'all';
-
   function apply() {
     const query = input.value.trim().toLowerCase();
-    const filtering = query !== '' || statusFilter !== 'all';
+    const filtering = query !== '';
 
     clearBtn.classList.toggle('visible', input.value !== '');
     tabsWrapper.classList.toggle('hidden', filtering);
@@ -268,8 +265,6 @@ function initSearch() {
     if (!filtering) return;
 
     const matches = window.CURRICULUM.sections.filter(sec => {
-      if (statusFilter !== 'all' && sec.status !== statusFilter) return false;
-      if (!query) return true;
       const volLabel = VOLUME_LABELS[Number(sec.volId) - 1] || '';
       const haystack = `${sec.code} ${sec.title} ${sec.chapter} ${sec.folder} ${volLabel}`.toLowerCase();
       return haystack.includes(query);
@@ -308,20 +303,19 @@ function initSearch() {
     input.focus();
     apply();
   });
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      chips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      statusFilter = chip.dataset.status;
-      apply();
-    });
-  });
   input.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       input.value = '';
       apply();
     }
   });
+
+  // 支援從首頁快搜跳轉帶入 ?q= 關鍵字
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery && initialQuery.trim()) {
+    input.value = initialQuery.trim();
+    apply();
+  }
 }
 
 /* ==========================================================================

@@ -6,10 +6,10 @@
   <title>A數師國中數學教學網 - 康軒 | 翰林 | 南一 | 班級工具</title>
   <link rel="icon" type="image/png" href="header-logo.png">
   <meta name="description" content="專為教師設計的課堂教學整合門戶，快速連結康軒數位高手、翰林行動大師、南一數位資源入口網與各式班級教學工具，並提供各冊教學資料預留空間。">
-  
-  <!-- FontAwesome for Premium Icons -->
+
+  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
@@ -18,92 +18,134 @@
 </head>
 <body>
 
-  <!-- Floating animated background blobs for a premium visual aesthetic -->
-  <div class="background-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
+  <!-- 頂部黏滯毛玻璃導覽列 -->
+  <nav class="site-navbar" aria-label="主導覽">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <img src="header-logo.png" alt="" width="30" height="30">
+        <span>A數師國中數學教學網</span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html" class="navbar-link active" aria-current="page">首頁</a>
+        <a href="library.html" class="navbar-link">教學資料庫</a>
+        <a href="animated-solutions/index.html" class="navbar-link">動畫解題</a>
+      </div>
+    </div>
+  </nav>
 
   <div class="container">
-    <!-- Header Area -->
-    <header>
-      <div class="title-section">
-        <div class="logo-icon" aria-hidden="true">
-          <img src="header-logo.png" alt="" width="64" height="64">
+    <!-- Hero 主視覺與課堂狀態列 -->
+    <header class="hero">
+      <div class="hero-main">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>國中數學數位教學門戶</span>
         </div>
-        <div class="site-title">
-          <h1>A數師國中數學教學網</h1>
-          <p>高效整合數位平台 • 豐富您的課堂內容</p>
-        </div>
-      </div>
-      
-      <!-- Live Classroom Clock & Site Views Widgets -->
-      <div class="header-widgets">
-        <div class="clock-widget" id="classroom-clock" title="課堂即時時間">
-          <i class="fa-regular fa-clock clock-icon" aria-hidden="true"></i>
-          <div class="clock-time" id="clock-time">00:00:00</div>
-          <div class="clock-date">
-            <span id="clock-date">2026年06月26日</span>
-            <span id="clock-day">星期五</span>
-          </div>
+        <h1>A數師國中數學教學網</h1>
+        <p class="hero-subtitle">高效整合數位平台・專為課堂智慧白板打造的互動數學入口</p>
+
+        <div class="hero-actions">
+          <a href="library.html" class="hero-btn hero-btn-primary">
+            <span>進入各冊教學資料庫</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="animated-solutions/index.html" class="hero-btn hero-btn-secondary">
+            <i class="fa-solid fa-brain" aria-hidden="true"></i>
+            <span>動畫解題</span>
+          </a>
         </div>
 
-        <div class="views-widget" id="site-views" title="累積瀏覽人數（同一裝置每小時計算 1 次）">
-          <i class="fa-solid fa-eye views-icon" aria-hidden="true"></i>
-          <div class="views-info">
-            <span class="views-label">瀏覽人數</span>
-            <span class="views-count" id="views-count">--</span>
+        <form class="hero-search" action="library.html" method="get" role="search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" name="q" placeholder="快速搜尋六冊小節，例如「畢氏」、「2-3」…" aria-label="快速搜尋六冊小節">
+          <button type="submit" class="hero-search-submit">搜尋</button>
+        </form>
+      </div>
+
+      <!-- 課堂即時時鐘與累積瀏覽人數 -->
+      <div class="hero-status">
+        <div class="header-widgets">
+          <div class="clock-widget" id="classroom-clock" title="課堂即時時間">
+            <div class="widget-top">
+              <i class="fa-regular fa-clock clock-icon" aria-hidden="true"></i>
+              <span class="widget-label">課堂即時時間</span>
+            </div>
+            <div class="clock-time" id="clock-time">00:00:00</div>
+            <div class="clock-date">
+              <span id="clock-date">2026年06月26日</span>
+              <span id="clock-day">星期五</span>
+            </div>
+          </div>
+
+          <div class="views-widget" id="site-views" title="累積瀏覽人數（同一裝置每小時計算 1 次）">
+            <div class="widget-top">
+              <i class="fa-solid fa-eye views-icon" aria-hidden="true"></i>
+              <span class="views-label">累積瀏覽人數</span>
+            </div>
+            <div class="views-info">
+              <span class="views-count" id="views-count">--</span>
+              <span class="views-unit">人次造訪</span>
+            </div>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- Top Section: Core Portals & Tools -->
     <main>
-      <!-- 站內教材 -->
-      <section class="section-card" id="site-materials">
-        <h2 class="section-title">
-          <i class="fa-solid fa-book-open" aria-hidden="true"></i>站內教材
-        </h2>
-        <div class="portal-grid">
-          <a href="library.html" class="portal-card library">
+      <!-- 站內教材（Bento 重點雙欄） -->
+      <section class="portal-section" id="site-materials" aria-labelledby="site-materials-title">
+        <div class="section-head">
+          <span class="section-eyebrow">CORE CURRICULUM</span>
+          <h2 class="section-title" id="site-materials-title">站內教材</h2>
+        </div>
+        <div class="portal-grid bento-featured">
+          <a href="library.html" class="portal-card portal-card-featured library">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-solid fa-book-open"></i>
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
               </div>
-              <i class="fa-solid fa-chevron-right external-icon" aria-hidden="true"></i>
+              <span class="card-badge">六冊 58 節</span>
             </div>
             <div class="portal-card-body">
               <h3 class="portal-card-title">各冊教學資料庫</h3>
-              <p class="portal-card-desc">國中六冊互動教材索引，可搜尋小節、篩選完成狀態並自訂各冊連結。</p>
+              <p class="portal-card-desc">國中六冊互動教材索引，可快速搜尋小節並自訂各冊連結。</p>
+            </div>
+            <div class="portal-card-foot">
+              <span>瀏覽六冊互動教材</span>
+              <i class="fa-solid fa-arrow-right external-icon" aria-hidden="true"></i>
             </div>
           </a>
-          <a href="animated-solutions/index.html" class="portal-card animated">
+
+          <a href="animated-solutions/index.html" class="portal-card portal-card-featured animated">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-solid fa-brain"></i>
+                <i class="fa-solid fa-brain" aria-hidden="true"></i>
               </div>
-              <i class="fa-solid fa-chevron-right external-icon" aria-hidden="true"></i>
+              <span class="card-badge">步驟動畫</span>
             </div>
             <div class="portal-card-body">
               <h3 class="portal-card-title">動畫解題</h3>
               <p class="portal-card-desc">把課本難題做成動畫一步步拆解，例如把周長剪開拉直來解間隔問題。</p>
+            </div>
+            <div class="portal-card-foot">
+              <span>進入動畫題庫</span>
+              <i class="fa-solid fa-arrow-right external-icon" aria-hidden="true"></i>
             </div>
           </a>
         </div>
       </section>
 
       <!-- 課堂工具 -->
-      <section class="section-card" id="classroom-tools">
-        <h2 class="section-title">
-          <i class="fa-solid fa-toolbox" aria-hidden="true"></i>課堂工具
-        </h2>
+      <section class="portal-section" id="classroom-tools" aria-labelledby="classroom-tools-title">
+        <div class="section-head">
+          <span class="section-eyebrow">CLASSROOM TOOLS</span>
+          <h2 class="section-title" id="classroom-tools-title">課堂工具</h2>
+        </div>
         <div class="portal-grid">
           <a href="https://changyiwu.github.io/teach-class-tools" target="_blank" rel="noopener noreferrer" class="portal-card tools">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-solid fa-toolbox"></i>
+                <i class="fa-solid fa-toolbox" aria-hidden="true"></i>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </div>
@@ -112,10 +154,11 @@
               <p class="portal-card-desc">課堂計時器、隨機抽籤、搶答器等互動教學輔助工具箱。</p>
             </div>
           </a>
+
           <a href="https://changyiwu.github.io/teach-class-score" target="_blank" rel="noopener noreferrer" class="portal-card score">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-solid fa-clipboard-list"></i>
+                <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </div>
@@ -124,10 +167,11 @@
               <p class="portal-card-desc">即時記錄學生課堂表現與參與度，登入後也可開啟考卷檢討。</p>
             </div>
           </a>
+
           <a href="https://changyiwu.github.io/teach-math-games/" target="_blank" rel="noopener noreferrer" class="portal-card game">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-solid fa-gamepad"></i>
+                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </div>
@@ -136,10 +180,11 @@
               <p class="portal-card-desc">課堂小遊戲合集，投在大螢幕叫學生上台挑戰，回家也能自己玩。</p>
             </div>
           </a>
+
           <a href="https://www.youtube.com/channel/UCJSu-tJVglBSUfduuF4iLww" target="_blank" rel="noopener noreferrer" class="portal-card youtube">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-brands fa-youtube"></i>
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </div>
@@ -151,91 +196,57 @@
         </div>
       </section>
 
-      <section class="section-card" id="youtube-playlists" aria-labelledby="youtube-playlists-title">
-        <h2 class="section-title" id="youtube-playlists-title">
-          <i class="fa-brands fa-youtube" aria-hidden="true"></i>YouTube 播放清單
-        </h2>
-        <div class="portal-grid">
-          <a href="https://www.youtube.com/playlist?list=PLEMa45W_Cjh8" target="_blank" rel="noopener noreferrer" class="portal-card youtube">
-            <div class="portal-card-header">
-              <div class="portal-icon-wrapper">
-                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-            </div>
-            <div class="portal-card-body">
-              <h3 class="portal-card-title">穿越錄音室</h3>
-            </div>
+      <!-- YouTube 播放清單（緊湊橫向條列） -->
+      <section class="portal-section" id="youtube-playlists" aria-labelledby="youtube-playlists-title">
+        <div class="section-head">
+          <span class="section-eyebrow">VIDEO PLAYLISTS</span>
+          <h2 class="section-title" id="youtube-playlists-title">YouTube 播放清單</h2>
+        </div>
+        <div class="playlist-grid">
+          <a href="https://www.youtube.com/playlist?list=PLEMa45W_Cjh8" target="_blank" rel="noopener noreferrer" class="playlist-card">
+            <span class="playlist-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+            <span class="playlist-title">穿越錄音室</span>
+            <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
           </a>
-          <a href="https://www.youtube.com/playlist?list=PLNOrEScnEYTA" target="_blank" rel="noopener noreferrer" class="portal-card youtube">
-            <div class="portal-card-header">
-              <div class="portal-icon-wrapper">
-                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-            </div>
-            <div class="portal-card-body">
-              <h3 class="portal-card-title">數學饒舌</h3>
-            </div>
+          <a href="https://www.youtube.com/playlist?list=PLNOrEScnEYTA" target="_blank" rel="noopener noreferrer" class="playlist-card">
+            <span class="playlist-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+            <span class="playlist-title">數學饒舌</span>
+            <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
           </a>
-          <a href="https://www.youtube.com/playlist?list=PLMkG-GCTvyOY" target="_blank" rel="noopener noreferrer" class="portal-card youtube">
-            <div class="portal-card-header">
-              <div class="portal-icon-wrapper">
-                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-            </div>
-            <div class="portal-card-body">
-              <h3 class="portal-card-title">課前複習</h3>
-            </div>
+          <a href="https://www.youtube.com/playlist?list=PLMkG-GCTvyOY" target="_blank" rel="noopener noreferrer" class="playlist-card">
+            <span class="playlist-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+            <span class="playlist-title">課前複習</span>
+            <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
           </a>
-          <a href="https://www.youtube.com/playlist?list=PLIYiRO10_Edo" target="_blank" rel="noopener noreferrer" class="portal-card youtube">
-            <div class="portal-card-header">
-              <div class="portal-icon-wrapper">
-                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-            </div>
-            <div class="portal-card-body">
-              <h3 class="portal-card-title">生活數學</h3>
-            </div>
+          <a href="https://www.youtube.com/playlist?list=PLIYiRO10_Edo" target="_blank" rel="noopener noreferrer" class="playlist-card">
+            <span class="playlist-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+            <span class="playlist-title">生活數學</span>
+            <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
           </a>
-          <a href="https://www.youtube.com/playlist?list=PLTAywfdXnIaA" target="_blank" rel="noopener noreferrer" class="portal-card youtube">
-            <div class="portal-card-header">
-              <div class="portal-icon-wrapper">
-                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-            </div>
-            <div class="portal-card-body">
-              <h3 class="portal-card-title">重點講解</h3>
-            </div>
+          <a href="https://www.youtube.com/playlist?list=PLTAywfdXnIaA" target="_blank" rel="noopener noreferrer" class="playlist-card">
+            <span class="playlist-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+            <span class="playlist-title">重點講解</span>
+            <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
           </a>
-          <a href="https://www.youtube.com/playlist?list=PLfF7DArydZlQ" target="_blank" rel="noopener noreferrer" class="portal-card youtube">
-            <div class="portal-card-header">
-              <div class="portal-icon-wrapper">
-                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-            </div>
-            <div class="portal-card-body">
-              <h3 class="portal-card-title">數學故事</h3>
-            </div>
+          <a href="https://www.youtube.com/playlist?list=PLfF7DArydZlQ" target="_blank" rel="noopener noreferrer" class="playlist-card">
+            <span class="playlist-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
+            <span class="playlist-title">數學故事</span>
+            <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
           </a>
         </div>
       </section>
 
-      <!-- Common Teaching Resources -->
-      <section class="section-card" id="teaching-resources">
-        <h2 class="section-title">
-          <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>常用教學資源
-        </h2>
-        <div class="portal-grid">
-          <!-- 1. KNSH -->
+      <!-- 常用教學資源 -->
+      <section class="portal-section" id="teaching-resources" aria-labelledby="teaching-resources-title">
+        <div class="section-head">
+          <span class="section-eyebrow">PUBLISHERS</span>
+          <h2 class="section-title" id="teaching-resources-title">常用教學資源</h2>
+        </div>
+        <div class="portal-grid portal-grid-3">
           <a href="https://digitalmaster.knsh.com.tw/" target="_blank" rel="noopener noreferrer" class="portal-card knsh" id="portal-knsh">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-solid fa-graduation-cap"></i>
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </div>
@@ -245,11 +256,10 @@
             </div>
           </a>
 
-          <!-- 2. HLE -->
           <a href="https://edisc3.hle.com.tw/edisc_v3/index.html?t=1901286642" target="_blank" rel="noopener noreferrer" class="portal-card hle" id="portal-hle">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </div>
@@ -259,11 +269,10 @@
             </div>
           </a>
 
-          <!-- 3. Nani -->
           <a href="https://nanidigi.nani.com.tw/" target="_blank" rel="noopener noreferrer" class="portal-card nani" id="portal-nani">
             <div class="portal-card-header">
               <div class="portal-icon-wrapper">
-                <i class="fa-solid fa-school"></i>
+                <i class="fa-solid fa-school" aria-hidden="true"></i>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
             </div>
@@ -275,32 +284,41 @@
         </div>
       </section>
 
+      <!-- 底部雙欄課堂實用區：隨堂備忘錄 + QR Code -->
+      <section class="portal-section" id="classroom-utility" aria-labelledby="classroom-utility-title">
+        <div class="section-head">
+          <span class="section-eyebrow">CLASSROOM UTILITIES</span>
+          <h2 class="section-title" id="classroom-utility-title">課堂小工具與投影連線</h2>
+        </div>
+        <div class="utility-grid">
+          <div class="utility-card" id="classroom-notes">
+            <div class="utility-card-head">
+              <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+              <h3>課堂隨堂備忘錄</h3>
+              <span class="utility-hint">自動儲存於本機</span>
+            </div>
+            <div class="notes-container">
+              <textarea id="teacher-notes" class="quick-note-textarea" placeholder="在此輸入課堂隨手筆記或待辦事項（系統會為您自動儲存，下次上課時不會消失）..."></textarea>
+            </div>
+          </div>
 
-      <!-- Side Section: Classroom Notes (A very handy utility for teachers) -->
-      <section class="section-card" id="classroom-notes">
-        <h2 class="section-title">
-          <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>課堂隨堂備忘錄
-        </h2>
-        <div class="notes-container">
-          <textarea id="teacher-notes" class="quick-note-textarea" placeholder="在此輸入課堂隨手筆記或待辦事項（系統會為您自動儲存，下次上課時不會消失）..."></textarea>
+          <div class="site-qr">
+            <button type="button" class="site-qr-frame" id="site-qr-btn" title="點一下放大 QR Code" aria-label="放大顯示本站 QR Code">
+              <img src="homepage-qr.svg" alt="本站網址 QR Code" width="150" height="150">
+            </button>
+            <div class="site-qr-text">
+              <h3><i class="fa-solid fa-qrcode" aria-hidden="true"></i>掃描開啟本站</h3>
+              <p>用手機相機掃描，即可在自己的裝置上開啟A數師國中數學教學網。點一下 QR Code 可放大投影。</p>
+              <a href="https://teach-math-web.changyiwu.workers.dev/" target="_blank" rel="noopener noreferrer" class="site-qr-url">teach-math-web.changyiwu.workers.dev</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <!-- Footer Area -->
     <footer>
-      <!-- 本站網址 QR Code：投影時讓學生掃碼在自己的裝置開啟 -->
-      <div class="site-qr">
-        <button type="button" class="site-qr-frame" id="site-qr-btn" title="點一下放大 QR Code" aria-label="放大顯示本站 QR Code">
-          <img src="homepage-qr.svg" alt="本站網址 QR Code" width="150" height="150">
-        </button>
-        <div class="site-qr-text">
-          <h3><i class="fa-solid fa-qrcode" aria-hidden="true"></i>掃描開啟本站</h3>
-          <p>用手機相機掃描，即可在自己的裝置上開啟A數師國中數學教學網。點一下 QR Code 可放大投影。</p>
-          <a href="https://teach-math-web.changyiwu.workers.dev/" target="_blank" rel="noopener noreferrer" class="site-qr-url">teach-math-web.changyiwu.workers.dev</a>
-        </div>
-      </div>
-      <p>© 2026 A數師國中數學教學網. 專為高效課堂互動設計.</p>
+      <p>© 2026 A數師國中數學教學網・專為高效課堂互動設計</p>
     </footer>
   </div>
 

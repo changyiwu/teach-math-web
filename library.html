@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>教學資料庫 - A數師國中數學教學網</title>
   <link rel="icon" type="image/png" href="header-logo.png">
-  <meta name="description" content="國中數學六冊各章節互動教材索引，可搜尋小節、篩選完成狀態，並自訂各冊常用連結。">
+  <meta name="description" content="國中數學六冊各章節互動教材索引，可快速搜尋小節並自訂各冊常用連結。">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
@@ -13,44 +13,43 @@
 </head>
 <body>
 
-  <div class="background-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
+  <!-- 頂部黏滯毛玻璃導覽列 -->
+  <nav class="site-navbar" aria-label="主導覽">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <img src="header-logo.png" alt="" width="30" height="30">
+        <span>A數師國中數學教學網</span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html" class="navbar-link">首頁</a>
+        <a href="library.html" class="navbar-link active" aria-current="page">教學資料庫</a>
+        <a href="animated-solutions/index.html" class="navbar-link">動畫解題</a>
+      </div>
+    </div>
+  </nav>
 
   <div class="container">
-    <header>
-      <div class="title-section">
-        <div class="logo-icon" aria-hidden="true">
-          <img src="header-logo.png" alt="" width="64" height="64">
+    <header class="page-header">
+      <div class="page-header-text">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>CURRICULUM DATABASE</span>
         </div>
-        <div class="site-title">
-          <h1>各冊教學資料庫</h1>
-          <p>國中數學六冊互動教材 • 搜尋小節直接開課</p>
-        </div>
+        <h1>各冊教學資料庫</h1>
+        <p class="hero-subtitle">國中數學六冊互動教材・搜尋小節直接開課</p>
       </div>
       <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 返回主網頁</a>
     </header>
 
     <main>
       <!-- 各冊教學資料庫：課程內容由 curriculum.js 動態產生 -->
-      <section class="section-card" id="volume-materials">
-        <h2 class="section-title">
-          <i class="fa-solid fa-book-open" aria-hidden="true"></i>各冊教學資料庫
-        </h2>
-        
-        <!-- Search & Status Filter across all 6 volumes -->
+      <section class="library-workspace" id="volume-materials" aria-label="六冊教學資料庫">
+        <!-- Search across all 6 volumes -->
         <div class="curriculum-toolbar">
           <div class="search-box">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             <input type="search" id="curriculum-search" placeholder="搜尋小節：輸入單元名稱或代號（例如「畢氏」、「2-3」）" aria-label="搜尋小節">
             <button type="button" class="search-clear" id="search-clear" aria-label="清除搜尋">&times;</button>
-          </div>
-          <div class="filter-chips" role="group" aria-label="完成狀態篩選">
-            <button type="button" class="filter-chip active" data-status="all">全部</button>
-            <button type="button" class="filter-chip" data-status="completed"><i class="fa-solid fa-circle-check"></i> 已完成</button>
-            <button type="button" class="filter-chip" data-status="pending"><i class="fa-solid fa-person-digging"></i> 待施工</button>
           </div>
         </div>
 
@@ -61,22 +60,22 @@
           <!-- Tab Buttons (Volume 1 to 6) -->
           <div class="tabs-navigation" role="tablist" aria-label="教學冊別分頁">
             <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-v1" id="tab-v1">
-              <i class="fa-solid fa-bookmark"></i>第一冊
+              <i class="fa-solid fa-bookmark" aria-hidden="true"></i>第一冊
             </button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-v2" id="tab-v2">
-              <i class="fa-solid fa-bookmark"></i>第二冊
+              <i class="fa-solid fa-bookmark" aria-hidden="true"></i>第二冊
             </button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-v3" id="tab-v3">
-              <i class="fa-solid fa-bookmark"></i>第三冊
+              <i class="fa-solid fa-bookmark" aria-hidden="true"></i>第三冊
             </button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-v4" id="tab-v4">
-              <i class="fa-solid fa-bookmark"></i>第四冊
+              <i class="fa-solid fa-bookmark" aria-hidden="true"></i>第四冊
             </button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-v5" id="tab-v5">
-              <i class="fa-solid fa-bookmark"></i>第五冊
+              <i class="fa-solid fa-bookmark" aria-hidden="true"></i>第五冊
             </button>
             <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-v6" id="tab-v6">
-              <i class="fa-solid fa-bookmark"></i>第六冊
+              <i class="fa-solid fa-bookmark" aria-hidden="true"></i>第六冊
             </button>
           </div>
 
@@ -117,7 +116,7 @@
     </main>
 
     <footer>
-      <p>© 2026 A數師國中數學教學網. 專為高效課堂互動設計.</p>
+      <p>© 2026 A數師國中數學教學網・專為高效課堂互動設計</p>
     </footer>
   </div>
 
